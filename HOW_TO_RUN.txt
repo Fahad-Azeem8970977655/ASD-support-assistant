@@ -1,0 +1,186 @@
+# ============================================================
+# HOW TO RUN — Complete Command Guide
+# ASD Support Assistant | Final Year Project
+# ============================================================
+
+# ============================================================
+# PART 1: GITHUB UPLOAD
+# ============================================================
+
+# Step 1: Create a GitHub account at github.com (if you don't have one)
+
+# Step 2: Create a new repository on GitHub
+#   - Go to github.com → Click "+" → "New repository"
+#   - Name: asd-support-assistant
+#   - Description: AI-Powered ASD Support Assistant using LangChain, RAG, Emotion AI
+#   - Set to Public (for portfolio) or Private
+#   - Do NOT initialize with README (we have our own)
+#   - Click "Create repository"
+
+# Step 3: Install Git on your computer
+#   Windows: Download from https://git-scm.com/download/win
+#   Mac:     xcode-select --install
+#   Linux:   sudo apt install git
+
+# Step 4: Extract the zip file to a folder on your computer
+#   e.g., C:\Projects\asd_assistant
+
+# Step 5: Open Command Prompt / Terminal in that folder
+
+# Step 6: Run these git commands ONE BY ONE:
+git init
+git add .
+git commit -m "Initial commit: ASD Support Assistant FYP - LangChain, RAG, Emotion AI, FastAPI, React"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/asd-support-assistant.git
+git push -u origin main
+
+# Replace YOUR_USERNAME with your actual GitHub username!
+# GitHub will ask for your username and password (or token)
+
+# ✅ Your project is now on GitHub!
+
+
+# ============================================================
+# PART 2: RUNNING THE PROJECT LOCALLY (CMD / Terminal)
+# ============================================================
+
+# PREREQUISITES TO INSTALL FIRST:
+#   1. Python 3.10 or 3.11: https://python.org/downloads
+#   2. Node.js 18+:          https://nodejs.org
+#   3. Git:                  https://git-scm.com
+# After installing, restart your terminal.
+
+
+# ── BACKEND SETUP ─────────────────────────────────────────
+# Open Command Prompt (Windows) or Terminal (Mac/Linux)
+
+# Navigate to the project folder:
+cd path\to\asd_assistant\backend     # Windows
+cd path/to/asd_assistant/backend     # Mac/Linux
+
+# Create virtual environment (isolates Python packages):
+python -m venv venv
+
+# Activate the virtual environment:
+venv\Scripts\activate                # Windows CMD
+venv\Scripts\Activate.ps1           # Windows PowerShell
+source venv/bin/activate             # Mac/Linux
+
+# You should see (venv) at the start of your prompt now
+
+# Install all Python dependencies (takes 3-5 minutes):
+pip install -r requirements.txt
+
+# Set up environment variables:
+copy .env.example .env               # Windows
+cp .env.example .env                 # Mac/Linux
+
+# Open .env in Notepad/VS Code and add your OpenAI API key:
+#   OPENAI_API_KEY=sk-your-actual-key-here
+# Get your key at: https://platform.openai.com/api-keys
+
+# Run the backend server:
+python main.py
+
+# You should see:
+#   INFO: ASD Support Assistant starting...
+#   INFO: Application startup complete.
+#   INFO: Uvicorn running on http://0.0.0.0:8000
+#
+# Test it: Open browser → http://localhost:8000
+# API Docs: http://localhost:8000/docs
+
+
+# ── FRONTEND SETUP ─────────────────────────────────────────
+# Open a NEW Command Prompt / Terminal window
+
+# Navigate to frontend folder:
+cd path\to\asd_assistant\frontend    # Windows
+cd path/to/asd_assistant/frontend    # Mac/Linux
+
+# Install Node.js packages (takes 2-3 minutes):
+npm install
+
+# If you get TailwindCSS errors, also run:
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+
+# Start the React development server:
+npm start
+
+# Browser will automatically open → http://localhost:3000
+# The frontend connects to backend at localhost:8000
+
+
+# ── WHAT YOU SHOULD SEE ────────────────────────────────────
+# 1. Backend terminal: "Uvicorn running on http://0.0.0.0:8000"
+# 2. Frontend terminal: "Compiled successfully! Local: http://localhost:3000"
+# 3. Browser: ASD Assistant onboarding screen
+# 4. Select your role → Start chatting with ARIA!
+
+
+# ============================================================
+# PART 3: GOOGLE COLAB (No Installation Required)
+# ============================================================
+
+# 1. Go to https://colab.research.google.com
+# 2. Click File → Upload notebook
+# 3. Upload: notebooks/ASD_Assistant_Colab.ipynb
+# 4. In Step 2 cell, replace:
+#      OPENAI_API_KEY = 'sk-your-key'
+#      NGROK_AUTH_TOKEN = 'your-token'  ← free at dashboard.ngrok.com
+# 5. Click Runtime → Run all
+# 6. After ~2 minutes, you'll see a public URL like:
+#      https://abc123.ngrok.io
+# 7. Share this URL to demo your project to anyone!
+
+
+# ============================================================
+# PART 4: DOCKER (Advanced)
+# ============================================================
+
+# Install Docker Desktop: https://docker.com/products/docker-desktop
+
+# In the project root folder (where docker-compose.yml is):
+cp backend/.env.example backend/.env    # Mac/Linux
+copy backend\.env.example backend\.env  # Windows
+
+# Add your OPENAI_API_KEY to backend/.env
+
+# Build and run both services:
+docker-compose up --build
+
+# Backend: http://localhost:8000
+# Frontend: http://localhost:3000
+
+# Stop everything:
+docker-compose down
+
+
+# ============================================================
+# TROUBLESHOOTING
+# ============================================================
+
+# Problem: "python not found"
+# Solution: Install Python from python.org, check "Add to PATH"
+
+# Problem: "npm not found"
+# Solution: Install Node.js from nodejs.org, restart terminal
+
+# Problem: "pip install fails"
+# Solution: pip install --upgrade pip, then retry
+
+# Problem: "CORS error" in browser console
+# Solution: Make sure backend is running on port 8000
+
+# Problem: "401 Unauthorized" from OpenAI
+# Solution: Check your OPENAI_API_KEY in backend/.env
+
+# Problem: Frontend shows blank page
+# Solution: cd frontend && npm install && npm start
+
+# Problem: "chromadb" installation error on Windows
+# Solution: pip install chromadb --only-binary :all:
+
+# Get help: Open an issue on GitHub or check README.md

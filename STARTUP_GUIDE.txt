@@ -1,0 +1,87 @@
+=============================================================
+  STARTUP GUIDE — ASD Support Assistant
+  (Fixes for 404 on /api/v1/chat/message)
+=============================================================
+
+ROOT CAUSE OF THE 404:
+  The error was caused by a broken import:
+    from langchain.memory import ConversationBufferWindowMemory
+  In LangChain 0.2+, this path no longer exists.
+  When this import fails at startup, NO routes get registered.
+  The app starts but every route returns 404.
+
+ALL FIXES APPLIED IN THIS ZIP:
+  ✅ core/prompts.py        — Updated to langchain_core imports
+  ✅ chatbot_service.py     — Replaced with SimpleMemory (no deprecated imports)
+  ✅ emotion_service.py     — All imports are lazy (inside functions)
+  ✅ speech_service.py      — All imports are lazy
+  ✅ others.py              — Clean safe imports
+  ✅ main.py                — Imports at TOP with clear error messages
+  ✅ chat.py                — Fixed background DB session and singleton
+
+=============================================================
+  HOW TO RUN (FOLLOW EXACTLY)
+=============================================================
+
+STEP 1 — Open CMD in backend folder:
+  cd C:\Users\DELL\Desktop\asd_assistant\backend
+
+STEP 2 — Activate virtual environment:
+  venv\Scripts\activate
+  (You see (venv) at the start of the line)
+
+STEP 3 — Install updated packages:
+  pip install -r requirements.txt
+
+STEP 4 — Install FREE Gemini package specifically:
+  pip install langchain-google-genai google-generativeai
+
+STEP 5 — Make sure your .env file has Gemini key:
+  Open: backend\.env
+  Set:  GEMINI_API_KEY=AIzaSy-your-real-key-here
+        USE_GEMINI=true
+
+STEP 6 — Start the backend:
+  python main.py
+
+WHAT YOU SHOULD SEE (success):
+  🚀 Starting ASD Support Assistant...
+  🆓 Using FREE Google Gemini: gemini-1.5-flash
+  ✅ RAG Service initialized with FREE HuggingFace embeddings
+  ✅ ASD Support Assistant is ready!
+  📋 Registered API routes:
+     POST                 /api/v1/chat/message
+     POST                 /api/v1/chat/session
+     GET                  /api/v1/chat/history/{session_id}
+     ...
+
+STEP 7 — Start frontend (new CMD window):
+  cd C:\Users\DELL\Desktop\asd_assistant\frontend
+  npm start
+
+STEP 8 — Open browser:
+  http://localhost:3000
+
+=============================================================
+  IF YOU STILL SEE 404
+=============================================================
+
+Run this test in CMD (with venv active):
+  python -c "from api.routes.chat import router; print('OK:', len(router.routes), 'routes')"
+
+If you see an ImportError — copy the exact error and fix it.
+If you see OK: 6 routes — backend is fine, check frontend URL.
+
+Test API directly:
+  Open browser: http://localhost:8000/docs
+  Try POST /api/v1/users/ first to create a user
+  Then try POST /api/v1/chat/message
+
+=============================================================
+  GET FREE GEMINI KEY
+=============================================================
+  1. Go to: https://aistudio.google.com/app/apikey
+  2. Sign in with Google
+  3. Click "Create API Key"
+  4. Copy key → paste in backend\.env as GEMINI_API_KEY=...
+=============================================================

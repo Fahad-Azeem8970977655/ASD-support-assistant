@@ -1,0 +1,91 @@
+=============================================================
+  WHERE TO PUT YOUR API KEY — ASD Support Assistant
+=============================================================
+
+STEP 1: GET YOUR FREE GEMINI KEY
+---------------------------------
+1. Go to:  https://aistudio.google.com/app/apikey
+2. Sign in with your Google account
+3. Click "Create API Key"
+4. Copy the key (looks like: AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx)
+
+
+STEP 2: FIND THE .env FILE
+----------------------------
+Location on your computer:
+
+  C:\Users\DELL\Desktop\asd_assistant\backend\.env
+
+  *** If you only see .env.example → rename it to .env ***
+  (Remove the ".example" part from the filename)
+
+
+STEP 3: OPEN AND EDIT THE .env FILE
+--------------------------------------
+Right-click .env → Open with → Notepad
+
+Find this line:
+  GEMINI_API_KEY=your_gemini_api_key_here
+
+Replace with YOUR key:
+  GEMINI_API_KEY=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
+
+Make sure these lines are set:
+  USE_GEMINI=true
+  USE_GROQ=false
+  USE_LOCAL_LLM=false
+
+Save the file (Ctrl+S)
+
+
+STEP 4: INSTALL NEW PACKAGES
+------------------------------
+Open CMD in backend folder:
+
+  cd C:\Users\DELL\Desktop\asd_assistant\backend
+  venv\Scripts\activate
+  pip install langchain-google-genai google-generativeai langchain-groq sentence-transformers
+
+
+STEP 5: RESTART BACKEND
+-------------------------
+  python main.py
+
+You should see:
+  🆓 Using FREE Google Gemini: gemini-1.5-flash
+  ✅ RAG Service initialized with FREE HuggingFace embeddings
+
+
+STEP 6: TEST IT
+----------------
+Open browser → http://localhost:3000 → Send a message!
+
+
+=============================================================
+  ALTERNATIVE: GROQ API (Also FREE)
+=============================================================
+If Gemini doesn't work, use Groq:
+
+1. Go to:  https://console.groq.com
+2. Sign up → API Keys → Create key
+3. In .env file change:
+     GROQ_API_KEY=gsk_your_groq_key_here
+     USE_GEMINI=false
+     USE_GROQ=true
+4. Restart backend: python main.py
+
+
+=============================================================
+  SUMMARY — FILE LOCATIONS
+=============================================================
+
+  YOUR KEY GOES IN:
+  → C:\Users\DELL\Desktop\asd_assistant\backend\.env
+  → Line:  GEMINI_API_KEY=AIzaSy...your-key-here...
+
+  DO NOT PUT KEY IN:
+  ✗ backend\.env.example  (this is just a template)
+  ✗ frontend folder
+  ✗ any .py files
+
+=============================================================
