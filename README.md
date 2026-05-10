@@ -192,21 +192,6 @@ Full interactive docs: `http://localhost:8000/docs`
 
 ---
 
-## 💼 Resume Description
-
-> **AI-Powered ASD Support Assistant** | Python · LangChain · RAG · FastAPI · React  
-> Designed and built an end-to-end AI assistant for Autism Spectrum Disorder support, serving parents, therapists, teachers and autistic users. Implemented a Retrieval-Augmented Generation (RAG) pipeline using ChromaDB and OpenAI embeddings to answer questions from clinical documents. Integrated multi-turn conversational memory with LangChain, real-time emotion detection using HuggingFace DistilRoBERTa, and Text-to-Speech/STT capabilities. Deployed via Docker with a React + TailwindCSS frontend.
-
----
-
-## 📖 Publication Ideas
-
-1. "RAG-Enhanced Conversational AI for Autism Spectrum Disorder Support: A System Design"
-2. "Emotion-Aware Dialogue Systems for Neurodiverse Populations"
-3. "LangChain-Based Personalized Therapy Assistants: A Case Study in ASD"
-
----
-
 ## 👨‍💻 GitHub Repository Setup
 
 ```bash
